@@ -193,6 +193,12 @@ public class LauncherActivity extends BaseActivity {
             return false;
         }
 
+        // Local profiles are for launcher setup only; Minecraft Java requires an authenticated account.
+        if(mAccountSpinner.getSelectedAccount().isLocal()){
+            Toast.makeText(this, "Sign in with a Microsoft account to launch Minecraft.", Toast.LENGTH_LONG).show();
+            return false;
+        }
+
         // Override whatever version is in use and replace it with lwjgl3ify if needed
         List<File> lwjgl3ifyJars = getMods("lwjgl3ify-3");
         if (!lwjgl3ifyJars.isEmpty()) {
