@@ -419,4 +419,8 @@
     <string name="preference_force_enable_touchcontroller_description">Принудительно включает интеграцию сенсорного контроллера, даже если файл мода не найден.</string>
     <string name="preference_touchcontroller_vibrate_length_title">Длина вибрации сенсорного контроллера</string>
     <string name="preference_touchcontroller_vibrate_length_description">Установите продолжительность вибрации при использовании сенсорного контроллера.</string>
+    <string name="launch_luanti">Запустить Luanti</string>
+    <string name="luanti_not_installed_title">Luanti не установлен</string>
+    <string name="luanti_not_installed_message">Сначала установите официальное приложение Luanti. После этого его можно будет запускать из MMM Launcher.</string>
+    <string name="luanti_download">Официальная загрузка</string>
 </resources>
