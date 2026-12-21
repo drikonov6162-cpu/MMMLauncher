@@ -51,6 +51,7 @@ public class MainMenuFragment extends Fragment {
         Button mNewsButton = view.findViewById(R.id.news_button);
         Button mDiscordButton = view.findViewById(R.id.discord_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
+        Button mLuantiButton = view.findViewById(R.id.luanti_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
@@ -62,6 +63,20 @@ public class MainMenuFragment extends Fragment {
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
+        mLuantiButton.setOnClickListener(v -> {
+            Intent luantiIntent = requireContext().getPackageManager().getLaunchIntentForPackage("net.minetest.minetest");
+            if (luantiIntent != null) {
+                startActivity(luantiIntent);
+            } else {
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.luanti_not_installed_title)
+                        .setMessage(R.string.luanti_not_installed_message)
+                        .setPositiveButton(R.string.luanti_download, (dialog, which) ->
+                                Tools.openURL(requireActivity(), "https://www.luanti.org/downloads/"))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            }
+        });
         if (hasOnlineProfile()) {
             mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
             mInstallJarButton.setOnLongClickListener(v -> {
