@@ -517,4 +517,8 @@
     <string name="angelica_found_sfpew_notice">Angelica mod found, Simple FPE Wrapper not needed</string>
     <string name="use_angle_checkbox">Use ANGLE (might help FPS)</string>
 
+    <string name="launch_luanti">Launch Luanti</string>
+    <string name="luanti_not_installed_title">Luanti is not installed</string>
+    <string name="luanti_not_installed_message">Install the official Luanti app first. You can then launch it from MMM Launcher.</string>
+    <string name="luanti_download">Official download</string>
 </resources>
