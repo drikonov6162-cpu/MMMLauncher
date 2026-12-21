@@ -78,10 +78,6 @@ jobs:
           ./scripts/languagelist_updater.sh
           mkdir out
 
-      - name: Gen md5sums
-        run: |
-          md5sum out/app-release.apk > out/app-release.md5
-
       - name: Build Debug .apk
         run: |
           # Build the launcher
