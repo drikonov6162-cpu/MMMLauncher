@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080a10"><title>VORTEX</title>
+<style>
+:root{color-scheme:dark;--bg:#080a10;--panel:#10141e;--panel2:#151b28;--line:#252d3d;--muted:#8792a7;--text:#edf2ff;--accent:#8b5cf6;--cyan:#42d7d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#29204d 0,transparent 42%),var(--bg);color:var(--text);font:14px system-ui,Arial,sans-serif;min-height:100vh}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);background:#090c13eF;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:3px;font-size:19px}.brand i{font-style:normal;color:var(--accent)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650}button.primary{background:linear-gradient(135deg,#7c3aed,#5b4be5);border:0}button:active{transform:scale(.98)}
+main{max-width:900px;margin:auto;padding:17px 14px 36px}.hero{padding:18px;border:1px solid #342b55;background:linear-gradient(130deg,#17132a,#111724 65%,#102027);border-radius:18px;margin-bottom:15px}.eyebrow{font-size:10px;color:#b9a2ff;letter-spacing:2px;font-weight:800}.hero h1{font-size:27px;margin:7px 0 4px;letter-spacing:1px}.hero p{margin:0;color:#aab4c8;line-height:1.5}.status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#9ce9d9;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+.tabs{display:flex;gap:7px;margin:14px 0;overflow:auto}.tabs button{white-space:nowrap}.tabs button.active{border-color:#8060ed;background:#251c43;color:#d9ceff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:13px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.panelhead strong{font-size:14px}.muted{color:var(--muted);font-size:11px}
+#editor{width:100%;height:265px;resize:vertical;border:1px solid #293247;border-radius:10px;background:#090d15;color:#d7e3ff;padding:13px;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;tab-size:2}#editor:focus{border-color:#7656dc}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+.notice{border:1px solid #30445a;background:#101c29;border-radius:10px;padding:11px;color:#a9c5df;font-size:11px;line-height:1.5;margin-top:11px}
+.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#090d15;color:var(--text);margin-bottom:10px}.item{padding:12px;border:1px solid var(--line);background:#0d121c;border-radius:11px;margin:8px 0}.item b{display:block;margin-bottom:4px}.item p{color:var(--muted);margin:0 0 9px;font-size:12px}.item button{padding:7px 10px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px;background:#0d121c;border:1px solid var(--line);border-radius:12px}.stat b{font-size:19px;display:block}.stat span{font-size:10px;color:var(--muted)}
+.hidden{display:none!important}.foot{text-align:center;color:#667187;font-size:10px;padding:15px}.small{font-size:10px;color:var(--muted)}
+</style></head><body>
+<header><div><div class="brand">VOR<span style="color:#42d7d0">T</span>EX<i>.</i></div><div class="sub">SCRIPT STUDIO · ANDROID</div></div><div class="small">BUILD 0.1.0</div></header>
+<main>
+<section class="hero"><div class="eyebrow">MOBILE SCRIPT WORKSPACE</div><h1>VORTEX STUDIO</h1><p>Your personal workspace for Lua learning, code editing and organizing local projects.</p><div class="status"><span class="dot"></span> LOCAL WORKSPACE READY</div></section>
+<div class="tabs"><button class="active" data-tab="editorTab">Editor</button><button data-tab="libraryTab">Library</button><button data-tab="docsTab">Lua guide</button><button data-tab="aboutTab">About</button></div>
+<section id="editorTab">
+<div class="panel"><div class="panelhead"><strong>Code editor</strong><span class="muted" id="filename">untitled.lua</span></div>
+<textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off">-- Welcome to VORTEX
+-- Write and organize your Lua learning examples here.
+
+local message = "Hello, VORTEX!"
+print(message)
+
+for i = 1, 3 do
+    print("Line " .. i)
+end</textarea>
+<div class="actions"><button class="primary" id="save">Save locally</button><button id="new">New tab</button><button id="clear">Clear</button></div>
+<div class="notice">Safe editor mode: this build edits and stores Lua files locally. It does not attach to Roblox, inject code, or execute scripts inside Roblox.</div>
+</div>
+<div class="panel"><div class="panelhead"><strong>Workspace</strong><span class="muted" id="count">1 document</span></div><div id="documents"></div></div>
+</section>
+<section id="libraryTab" class="hidden"><div class="panel"><div class="panelhead"><strong>Script library</strong><span class="muted">Examples</span></div><input class="search" id="search" placeholder="Search examples…"><div id="library"></div></div></section>
+<section id="docsTab" class="hidden"><div class="panel"><strong>Lua quick guide</strong><div class="item"><b>Variables</b><p>Use local to create a variable with local scope.</p><code>local playerName = "Guest"</code></div><div class="item"><b>Functions</b><p>Reusable blocks of code.</p><code>local function greet(name)<br>&nbsp; print("Hello " .. name)<br>end</code></div><div class="item"><b>Tables</b><p>Lua tables can act as arrays or dictionaries.</p><code>local items = {"one", "two", "three"}</code></div><div class="item"><b>Loops</b><p>Repeat work with for or while.</p><code>for i = 1, 5 do print(i) end</code></div><div class="notice">The guide is educational. A full Lua runtime is not included in this first APK.</div></div></section>
+<section id="aboutTab" class="hidden"><div class="panel"><strong>About VORTEX</strong><p class="muted">Version 0.1.0 · Android · Local-first workspace</p><div class="grid"><div class="stat"><b>4</b><span>WORKSPACE SECTIONS</span></div><div class="stat"><b>Local</b><span>DOCUMENT STORAGE</span></div></div><div class="notice">VORTEX is an independent editor and learning workspace. It is not affiliated with Roblox or Delta.</div></div></section>
+<div class="foot">VORTEX STUDIO · CREATED FOR PERSONAL LUA LEARNING</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let docs=JSON.parse(localStorage.getItem('vx_docs')||'[]');if(!docs.length)docs=[{name:'untitled.lua',code:$('editor').value}];let current=0;
+function persist(){localStorage.setItem('vx_docs',JSON.stringify(docs));renderDocs()}
+function renderDocs(){$('documents').innerHTML='';docs.forEach((d,i)=>{const el=document.createElement('div');el.className='item';const b=document.createElement('b');b.textContent=d.name;const p=document.createElement('p');p.textContent=d.code.split('\n').length+' lines';const btn=document.createElement('button');btn.textContent=i===current?'Current':'Open';btn.onclick=()=>openDoc(i);el.append(b,p,btn);$('documents').append(el)});$('count').textContent=docs.length+' document(s)'}
+function openDoc(i){docs[current].code=$('editor').value;current=i;$('editor').value=docs[i].code;$('filename').textContent=docs[i].name;renderDocs()}
+$('editor').addEventListener('input',()=>{docs[current].code=$('editor').value});
+$('save').onclick=()=>{docs[current].code=$('editor').value;persist();$('save').textContent='Saved';setTimeout(()=>$('save').textContent='Save locally',1100)};
+$('new').onclick=()=>{docs[current].code=$('editor').value;let n=1;while(docs.some(d=>d.name==='script-'+n+'.lua'))n++;docs.push({name:'script-'+n+'.lua',code:'-- New Lua document\n\n'});openDoc(docs.length-1);persist()};
+$('clear').onclick=()=>{if(confirm('Clear the current document?'))$('editor').value=''};
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));['editorTab','libraryTab','docsTab','aboutTab'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab))});
+const examples=[['Hello world','Basic output example','print("Hello, world!")'],['Variables','Strings and numbers','local username = "Player"\nlocal score = 10\nprint(username, score)'],['Function','A reusable function','local function add(a, b)\n  return a + b\nend\nprint(add(4, 6))'],['Table','A simple list','local fruits = {"apple", "pear", "plum"}\nfor i, fruit in ipairs(fruits) do\n  print(i, fruit)\nend'],['Loop','Count from one to five','for i = 1, 5 do\n  print(i)\nend']];
+function renderLibrary(q=''){$('library').innerHTML='';examples.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q.toLowerCase())).forEach(x=>{const el=document.createElement('div');el.className='item';const b=document.createElement('b');b.textContent=x[0];const p=document.createElement('p');p.textContent=x[1];const btn=document.createElement('button');btn.textContent='Open in editor';btn.onclick=()=>{docs[current].code=$('editor').value;$('editor').value=x[2];docs[current].code=x[2];$('filename').textContent=docs[current].name;document.querySelector('[data-tab="editorTab"]').click()};el.append(b,p,btn);$('library').append(el)})}
+$('search').oninput=e=>renderLibrary(e.target.value);renderDocs();renderLibrary();
+</script></body></html>
